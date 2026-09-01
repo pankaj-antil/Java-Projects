@@ -23,6 +23,10 @@ public class GrantController {
     public @ResponseBody AppResponseDto uploadGrants(@RequestBody List<GrantDto> grantList){
         return grantService.processUploadGrants(grantList);
     }
+
+    public void fetchGrants(){
+
+    }
 }
 
 

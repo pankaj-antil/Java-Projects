@@ -47,4 +47,11 @@ public class GrantServiceImpl implements GrantService {
         }
         return responseDto;
     }
+
+
+
+    @Override
+    public void processFetchGrants(List<GrantDto> grantList) {
+
+    }
 }

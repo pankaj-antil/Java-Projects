@@ -9,4 +9,6 @@ public interface GrantService {
 
     public AppResponseDto processUploadGrants(List<GrantDto> grantList) ;
 
+    public void processFetchGrants(List<GrantDto> grantList) ;
+
 }
