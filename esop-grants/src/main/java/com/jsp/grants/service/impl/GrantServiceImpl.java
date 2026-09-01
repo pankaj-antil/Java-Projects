@@ -1,13 +1,15 @@
 package com.jsp.grants.service.impl;
 
+import com.jsp.grants.dto.AppResponseDto;
 import com.jsp.grants.dto.GrantDto;
 import com.jsp.grants.model.GrantModel;
 import com.jsp.grants.repository.GrantRepository;
 import com.jsp.grants.service.GrantService;
-import com.jsp.grants.util.SequenceGeneratorUtil;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class GrantServiceImpl implements GrantService {
@@ -19,24 +21,30 @@ public class GrantServiceImpl implements GrantService {
     }
 
     @Override
-    public void processUploadGrants(List<GrantDto> grantList) {
+    public AppResponseDto processUploadGrants(List<GrantDto> grantList) {
 
-        for (GrantDto dto : grantList) {
+        AppResponseDto responseDto = null;
+        try{
 
-            GrantModel grant = new GrantModel();
+            List<GrantModel> grantModelList = grantList.stream().map(grantDto -> {
+                GrantModel grantModel = new GrantModel();
+                grantModel.setGrantNumbers(grantDto.getGrantNumbers());
+                grantModel.setGrantPrice(grantDto.getGrantPrice());
+                grantModel.setCreatedBy("ADMIN");
+                grantModel.setCreatedDate(new Date());
 
-            grant.setEmpId(SequenceGeneratorUtil.generateAltKey().toString());
-            grant.setEmpBand(dto.getEmpBand());
-            grant.setGrantNumbers(dto.getGrantNumbers());
-            grant.setGrantPrice(dto.getGrantPrice());
-            grant.setFrequency(dto.getFrequency());
+                return grantModel;
+            }).collect(Collectors.toList());
 
-            // System-generated/default values
-            grant.setGrantStatus("PENDING");
-            grant.setIsAccepted("PENDING");
-            grant.setAcceptedDate(null);
+                List<GrantModel> savedGrantModelList = grantRepository.saveAll(grantModelList);
 
-           // grantRepository.save(grant);
+                responseDto = new AppResponseDto("SUCCESS","200",null,"Hello");
+
+
+        }catch(Exception e){
+            responseDto = new AppResponseDto("FAILURE","500",null,e.getMessage());
+
         }
+        return responseDto;
     }
 }

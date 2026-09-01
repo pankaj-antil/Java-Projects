@@ -9,38 +9,38 @@ import lombok.Data;
 import java.math.BigInteger;
 import java.util.Date;
 
-@Data   // automatic getters,setters, toString using lombok annotation
+@Data
 @Entity
 @Table(name = "ease_grants")
 public class GrantModel extends AuditModel{
 
     @Id
     @Column(name="alt_key")
-    private BigInteger altKey;  //sg
+    private BigInteger altKey;
 
     @Column(name="emp_id")
-    private String empId;   //dto
+    private String empId;
 
     @Column(name="emp_band")
-    private String empBand;  //dto
+    private String empBand;
 
     @Column(name="grant_numbers")
-    private Long grantNumbers;  //dto
+    private Long grantNumbers;
 
     @Column(name="grant_price")
-    private Double grantPrice;   //dto
+    private Double grantPrice;
 
     @Column(name="grant_status")
-    private String grantStatus;  //pending
+    private String grantStatus;
 
     @Column(name="is_accepted")
-    private String isAccepted;   //pending
+    private String isAccepted;
 
     @Column(name="frequency")
-    private Long frequency;     //dto
+    private Long frequency;
 
     @Column(name="accepted_date")
-    private Date acceptedDate;   //null -> table allow null
+    private Date acceptedDate;
 
 
 }

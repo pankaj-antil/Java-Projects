@@ -9,6 +9,6 @@ public class AuditModel {
 
     private Date createdDate;
     private Date modifiedDate;
-    private Date createdBy;
-    private Date modifiedBy;
+    private String createdBy;
+    private String modifiedBy;
 }

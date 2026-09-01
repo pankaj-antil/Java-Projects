@@ -1,14 +1,29 @@
 package com.jsp.grants.controller;
 
+import com.jsp.grants.dto.AppResponseDto;
 import com.jsp.grants.dto.GrantDto;
-import org.springframework.stereotype.Controller;
+import com.jsp.grants.service.GrantService;
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@Controller
+
+
+@RestController
+@AllArgsConstructor
 public class GrantController {
 
-    public void uploadGrants(List<GrantDto> grantList){
+    GrantService grantService;
 
+    @RequestMapping(value="/uploadGrants")
+    public @ResponseBody AppResponseDto uploadGrants(@RequestBody List<GrantDto> grantList){
+        return grantService.processUploadGrants(grantList);
     }
 }
+
+
+//Assignment : one endpoint to return response  GET & return AppReponseDto in Controller
